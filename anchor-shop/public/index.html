@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6"><meta name="description" content="Anchor Shop — продуманный гардероб на каждый день. Одежда с характером и ничего лишнего.">
+  <title>ᴀɴᴄʜᴏʀ ѕʜᴏᴘ — одежда в твоём ритме</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('anchor-theme')||'light'}catch{}</script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <div class="announcement"><span data-i18n="announcement">Меньше лишнего. Больше тебя.</span><span class="announcement-right" data-i18n="season">Коллекция на каждый день</span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Anchor Shop"><svg viewBox="0 0 32 38" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 10v23M9 16h14M3 24c0 8 6 11 13 11s13-3 13-11M3 24l-2 5m2-5 5 2m21-2 2 5m-2-5-5 2"/></svg><span>ᴀɴᴄʜᴏʀ ѕʜᴏᴘ<span class="brand-caption">ᴇᴠᴇʀʏᴅᴀʏ ᴄʟᴏᴛʜɪɴɢ</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="#catalog" data-gender="all" class="active" data-i18n="shop">Каталог</a><a href="#catalog" data-gender="women" data-i18n="women">Женщинам</a><a href="#catalog" data-gender="men" data-i18n="men">Мужчинам</a><a href="#about" data-i18n="about">О нас</a></nav>
+    <div class="header-actions"><button id="language" class="text-button" aria-label="Switch language">ʀᴜ <span>/ ᴇɴ</span></button><button id="theme" class="icon-button" aria-label="Включить тёмную тему"></button><button id="search-toggle" class="icon-button" data-icon="search" aria-label="Поиск"></button><button id="profile-toggle" class="icon-button" data-icon="user" aria-label="Личный кабинет"></button><button id="cart-toggle" class="icon-button bag-button" data-icon="bag" aria-label="Корзина"><span id="cart-count" hidden>0</span></button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="tiny-line"></span><span data-i18n="heroLabel">Новая повседневность</span></p><h1 data-i18n="heroTitle">Твоя форма.<br><em>Твой ритм.</em></h1><p class="hero-description" data-i18n="heroDescription">Вещи, в которых легко быть собой.<br>Продуманный гардероб — ничего лишнего.</p><a class="button primary hero-cta" href="#catalog" data-i18n="explore">Смотреть коллекцию</a><p class="hero-footnote" data-i18n="heroFootnote">Простые вещи. Свой характер.</p></div>
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=90" alt="Городской образ с голубым пальто" fetchpriority="high"><div class="image-caption"><span>ᴀɴᴄʜᴏʀ ѕᴛᴜᴅɪᴏ</span><span data-i18n="imageCaption">В движении. В моменте.</span></div><div class="image-label">ᴛʜᴇ ᴇᴠᴇʀʏᴅᴀʏ ᴇᴅɪᴛ</div></div>
+    </section>
+    <section class="values-bar" aria-label="Преимущества"><div><span data-icon="layers"></span><span data-i18n="value1">Основа твоего гардероба</span></div><div><span data-icon="box"></span><span data-i18n="value2">Внимание к каждой детали</span></div><div><span data-icon="heart"></span><span data-i18n="value3">Вещи, которые остаются</span></div></section>
+    <section id="catalog" class="catalog section-pad">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="catalogLabel">Выбрано для тебя</p><h2 data-i18n="catalogTitle">Твоя новая база</h2></div><button id="favorites-filter" class="underlined"><span data-icon="heart"></span><span data-i18n="favorites">Избранное</span><span id="favorites-count">0</span></button></div>
+      <div class="catalog-toolbar"><div class="category-tabs" id="categories"></div><div class="sort-wrap"><label class="sr-only" for="sort" data-i18n="sort">Сортировка</label><select id="sort"><option value="featured" data-i18n="sortFeatured">Наш выбор</option><option value="price-low" data-i18n="sortLow">Сначала дешевле</option><option value="price-high" data-i18n="sortHigh">Сначала дороже</option><option value="new" data-i18n="sortNew">Новинки</option></select><span data-icon="chevron"></span></div></div>
+      <div class="filter-row"><div id="active-context"></div><div class="size-filter"><label for="size-filter" data-i18n="size">Размер</label><select id="size-filter"><option value="all" data-i18n="allSizes">Все</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div></div>
+      <div class="search-row" id="search-row" hidden><span data-icon="search"></span><input id="search-input" type="search" placeholder="Найти свою вещь…" aria-label="Поиск товаров"><button id="search-close" class="icon-button" data-icon="close" aria-label="Закрыть поиск"></button></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div></div>
+      <div id="catalog-bottom" class="catalog-bottom"></div>
+    </section>
+    <section id="about" class="about section-pad"><div class="about-photo"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85" alt="Продуманный гардероб в светлой студии" loading="lazy"><span>ᴀɴᴄʜᴏʀ / ᴇѕѕᴇɴᴛɪᴀʟѕ</span></div><div class="about-copy"><p class="eyebrow" data-i18n="aboutLabel">Наша философия</p><h2 data-i18n="aboutTitle">Хорошие вещи.<br><em>Без лишних слов.</em></h2><p data-i18n="aboutDescription">Мы верим в гардероб, который не спорит с тобой. В спокойные цвета, понятные силуэты и вещи, которые легко сочетать друг с другом.</p><p data-i18n="aboutDescription2">Anchor — твоя точка опоры. Для раннего кофе, большого города и планов, которые меняются на ходу.</p><a class="underlined" href="#catalog" data-i18n="findYours">Найти своё</a></div></section>
+    <section class="closing"><span class="eyebrow">ᴀɴᴄʜᴏʀ ѕʜᴏᴘ</span><p data-i18n="closing">Одевайся в своём ритме.</p><a href="#catalog" class="button outline" data-i18n="toCatalog">В каталог</a></section>
+  </main>
+  <footer class="footer"><a class="footer-logo" href="#">ᴀɴᴄʜᴏʀ ѕʜᴏᴘ<span data-i18n="footerTagline">Точка опоры твоего гардероба.</span></a><div class="footer-links"><button data-info="delivery" data-i18n="delivery">Доставка и возврат</button><button data-info="sizes" data-i18n="sizeGuide">Гид по размерам</button><button data-info="contacts" data-i18n="contacts">Связаться с нами</button></div><div class="footer-bottom"><span>© <span id="year"></span> ᴀɴᴄʜᴏʀ ѕʜᴏᴘ</span><span data-i18n="footerNote">С вниманием к простому.</span><button data-info="privacy" data-i18n="privacy">Конфиденциальность</button></div></footer>
+  <dialog id="modal" aria-label="Окно магазина"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body></html>

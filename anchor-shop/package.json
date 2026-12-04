@@ -1,0 +1,14 @@
+{
+  "name": "anchor-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "test": "node --test tests/shop.test.mjs"
+  },
+  "engines": { "node": ">=24" }
+}

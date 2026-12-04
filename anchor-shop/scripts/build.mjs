@@ -1,0 +1,12 @@
+import {mkdirSync,readFileSync,writeFileSync,copyFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const files={'/':['index.html','text/html; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/favicon.svg':['favicon.svg','image/svg+xml']};
+const assets=Object.fromEntries(Object.entries(files).map(([path,[file,type]])=>[path,{body:readFileSync(join(root,'public',file),'utf8'),type}]));
+const seed=readFileSync(join(root,'lib/seed.mjs'),'utf8').replace(/^export /gm,'');
+const api=readFileSync(join(root,'lib/api.mjs'),'utf8').replace(/^import .*;\r?\n/,'').replace(/^export /gm,'');
+const worker=`const assets=${JSON.stringify(assets)};\n${seed}\n${api}\nexport default {async fetch(request,env){let response;try{const path=new URL(request.url).pathname;if(path.startsWith('/api/')){response=await handleApi(request,env);}else if(path.startsWith('/media/')){response=await handleMedia(request,env);}else{const asset=assets[path];response=asset?new Response(request.method==='HEAD'?null:asset.body,{headers:{'Content-Type':asset.type,'Cache-Control':'no-cache'}}):new Response('Not found',{status:404});}}catch(error){console.error(error instanceof HttpError?error.message:'Request failed');response=json({error:error instanceof HttpError?error.message:'serverError'},error.status||500);}const result=new Response(response.body,response);result.headers.set('X-Content-Type-Options','nosniff');result.headers.set('Referrer-Policy','strict-origin-when-cross-origin');result.headers.set('X-Frame-Options','SAMEORIGIN');return result;}};\n`;
+mkdirSync(join(root,'dist/server'),{recursive:true});mkdirSync(join(root,'dist/.openai'),{recursive:true});
+writeFileSync(join(root,'dist/server/index.js'),worker);copyFileSync(join(root,'.openai/hosting.json'),join(root,'dist/.openai/hosting.json'));
+console.log('Built Worker: '+Buffer.byteLength(worker)+' bytes.');
